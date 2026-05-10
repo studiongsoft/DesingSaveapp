@@ -85,6 +85,7 @@ function init() {
     // Utils
     startVoiceSearch,
     enableLocation,
+    retryConnection,
     showToast,
   });
 }
@@ -187,6 +188,7 @@ function handleDelegatedClick(event) {
     'reset-and-search': () => resetAndSearch(),
     'show-toast': () => showToast(message),
     'enable-location': () => enableLocation(),
+    'retry-connection': () => retryConnection(),
     'submit-login': () => submitLogin(),
     'submit-signup': () => submitSignup(),
     'signup-step-2': () => goSignupStep2(),

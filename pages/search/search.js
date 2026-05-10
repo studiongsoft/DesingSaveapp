@@ -55,16 +55,16 @@ function renderSearch() {
 
       <section class="search-page__filters" aria-label="Quick categories">
         <p class="filter-label">Quick categories</p>
-        <div class="search-page__chips" id="quick-categories" role="radiogroup" aria-label="Category filters">
+        <div class="search-page__chips" id="quick-categories" role="group" aria-label="Category filters">
       ${visibleQuickCategories.map(c => renderFilterChip({
         label: c.label,
         value: c.label,
         active: state.selectedCategories.includes(c.label),
         action: 'toggle-category',
         dataName: 'category',
-        role: 'radio',
-        ariaChecked: state.selectedCategories.includes(c.label),
-        ariaPressed: null,
+        role: '',
+        ariaChecked: null,
+        ariaPressed: state.selectedCategories.includes(c.label),
         className: 'search-category-chip',
       })).join('')}
         </div>
@@ -84,7 +84,7 @@ function renderSearch() {
         label: 'Gender',
         optionsHtml: renderChipOptions({
           options: ['Women', 'Men', 'Kids', 'Unisex'],
-          isActive: value => state.selectedGender === value,
+          isActive: value => state.selectedGenders.includes(value),
           action: 'select-gender',
           dataName: 'gender',
         }),

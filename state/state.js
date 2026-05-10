@@ -8,7 +8,7 @@ const state = {
   searchQuery: '',
   selectedCategories: [],
   quickCategoriesExpanded: false,
-  selectedGender: '',
+  selectedGenders: [],
   selectedSizes: [],
   selectedColors: [],
   priceMax: '',

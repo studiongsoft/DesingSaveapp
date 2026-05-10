@@ -19,6 +19,7 @@ const SCREENS = {
   expired: renderExpired,
   noResults: renderNoResults,
   locationDenied: renderLocationDenied,
+  offline: renderOffline,
 };
 
 // ── PHONE FRAME ───────────────────────────────────────────────────────────────

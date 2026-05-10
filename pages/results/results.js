@@ -14,9 +14,9 @@ function renderResults() {
   state.selectedCategories.forEach(cat => {
     chips.push({ type: 'category', label: cat, filterValue: cat });
   });
-  if (state.selectedGender) {
-    chips.push({ type: 'gender', label: state.selectedGender, filterValue: state.selectedGender });
-  }
+  state.selectedGenders.forEach(g => {
+    chips.push({ type: 'gender', label: g, filterValue: g });
+  });
   state.selectedSizes.forEach(s => {
     chips.push({ type: 'size', label: `Size ${s}`, filterValue: s });
   });

@@ -6,6 +6,16 @@ function startVoiceSearch() {
   showToast('🎙️ Voice search activated');
 }
 
+function retryConnection() {
+  const online = typeof navigator !== 'undefined' && navigator.onLine;
+  if (online) {
+    showToast('You’re back online');
+    navigate('search');
+    return;
+  }
+  showToast('Still offline — check Wi‑Fi or cellular data');
+}
+
 function enableLocation() {
   if (navigator.geolocation) {
     navigator.geolocation.getCurrentPosition(

@@ -133,7 +133,7 @@ function openOffer(offerId) {
 function resetAndSearch() {
   state.searchQuery = '';
   state.selectedCategories = [];
-  state.selectedGender = '';
+  state.selectedGenders = [];
   state.selectedSizes = [];
   state.selectedSize = '';
   state.reservationStatus = 'not_started';

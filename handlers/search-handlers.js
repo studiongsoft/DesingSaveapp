@@ -8,7 +8,7 @@ function toggleCategory(cat) {
   if (idx > -1) {
     state.selectedCategories.splice(idx, 1);
   } else {
-    state.selectedCategories = [cat]; // Single category selection
+    state.selectedCategories.push(cat);
   }
   renderCurrentScreen();
 }
@@ -21,7 +21,12 @@ function toggleQuickCategories() {
 
 function selectGender(g) {
   syncSearchFieldsFromForm();
-  state.selectedGender = state.selectedGender === g ? '' : g;
+  const idx = state.selectedGenders.indexOf(g);
+  if (idx > -1) {
+    state.selectedGenders.splice(idx, 1);
+  } else {
+    state.selectedGenders.push(g);
+  }
   renderCurrentScreen();
 }
 
@@ -145,8 +150,8 @@ function filterProductsForResults() {
   if (state.selectedCategories.length) {
     list = list.filter(p => state.selectedCategories.includes(p.category));
   }
-  if (state.selectedGender) {
-    list = list.filter(p => p.gender === state.selectedGender);
+  if (state.selectedGenders.length) {
+    list = list.filter(p => state.selectedGenders.includes(p.gender));
   }
   if (state.selectedSizes.length) {
     list = list.filter(p => p.sizes.some(s => state.selectedSizes.includes(s)));
@@ -174,7 +179,7 @@ function removeResultsFilter(filterType, filterValue) {
       state.selectedCategories = state.selectedCategories.filter(c => c !== filterValue);
       break;
     case 'gender':
-      state.selectedGender = '';
+      state.selectedGenders = state.selectedGenders.filter(x => x !== filterValue);
       break;
     case 'size':
       state.selectedSizes = state.selectedSizes.filter(s => s !== filterValue);
